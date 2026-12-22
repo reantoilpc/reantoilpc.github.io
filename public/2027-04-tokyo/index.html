@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2027 年 4 月東京親子行（2 大 1 小，錦糸町＋成田）</title><meta name="robots" content="noindex, nofollow">
+<title>2027 年 4 月東京親子行（2 大 1 小，錦糸町＋成田）</title>
+<meta name="robots" content="noindex, nofollow">
 <style>
 :root { color-scheme: light dark; --bg: #f4f1ea; --card: #fff; --ink: #1d2024; --text: #24272b; --muted: #5d6167; --line: #d8d3c6; --edge: #3b3f45; --rail: #23813b; --band: #23813b; --track-off: #6b7280; --track-on: #1f5f99; --knob: #fff; --accent: #c0392b; --verified: #1e7a3c; --verified-bg: #e4f4e9; --inferred: #8a5a00; --inferred-bg: #fdf1d6; --unconfirmed: #a8321f; --unconfirmed-bg: #fbe5e0; --rain: #1f5f99; --rain-bg: #e6f1fb; --link: #1f5fbf; --jump-h: 7.2rem; --day-0: #e8920a; --day-1: #6aa12b; --day-2: #d93030; --day-3: #0f9db8; --day-4: #8a6bd1; --day-5: #d6479a; --day-6: #2b6fd6; }
 @media (prefers-color-scheme: dark) { :root { --bg: #121416; --card: #1c1f23; --ink: #f1f1ee; --text: #e6e6e3; --muted: #a3a7ad; --line: #33373d; --edge: #aeb2b8; --rail: #2e8f4a; --track-off: #7d848c; --track-on: #3b82c4; --accent: #e5604f; --verified: #6fd08c; --verified-bg: #17301f; --inferred: #f0c05a; --inferred-bg: #35290e; --unconfirmed: #ff9d8a; --unconfirmed-bg: #3a1e19; --rain: #8cc4f5; --rain-bg: #17293a; --link: #8db8ff; --day-0: #f2a93b; --day-1: #92c455; --day-2: #ff6b6b; --day-3: #3cc4de; --day-4: #b39bf0; --day-5: #f074bb; --day-6: #6aa3ff; } }
@@ -43,8 +44,22 @@ main > section > h3 { color: var(--muted); font-size: 0.95rem; margin: 1.25rem 0
 .pill { align-items: center; background: var(--card); border: 2px solid var(--edge); border-radius: 999px; color: var(--ink); display: inline-flex; flex: none; font-size: 0.78rem; font-weight: 700; min-height: 44px; padding: 0 0.55rem; text-decoration: none; white-space: nowrap; }
 
 .day-c0 { --day: var(--day-0); } .day-c1 { --day: var(--day-1); } .day-c2 { --day: var(--day-2); } .day-c3 { --day: var(--day-3); } .day-c4 { --day: var(--day-4); } .day-c5 { --day: var(--day-5); } .day-c6 { --day: var(--day-6); }
-.day { margin-top: 1.5rem; padding-top: 0.5rem; position: relative; }
+.day { margin-top: 0.75rem; padding-top: 0.75rem; position: relative; }
+.day + .day { border-top: 1px solid var(--line); }
+.day-fold { margin: 0; }
+.day-summary { cursor: pointer; display: block; list-style: none; }
+.day-summary::-webkit-details-marker { display: none; }
+.day-summary:focus-visible { border-radius: 1rem; outline: 3px solid var(--link); outline-offset: 4px; }
 .day-head { align-items: center; display: flex; gap: 0.9rem; }
+.day.is-today .day-date::after { color: var(--accent); content: "・今天"; }
+.day-peek { border-left: 0.4rem solid var(--day); display: grid; gap: 0.15rem; margin: 0.7rem 0 0 1.6rem; padding: 0.1rem 0 0.1rem 1.15rem; }
+.peek-item { display: grid; column-gap: 0.6rem; font-size: 0.9rem; grid-template-columns: 3rem minmax(0, 1fr); line-height: 1.45; }
+.peek-item .time { color: var(--muted); font-size: 0.85rem; font-weight: 700; }
+.peek-title { color: var(--text); }
+.day-toggle { align-items: center; border: 2px solid var(--day); border-radius: 999px; color: var(--ink); display: flex; font-size: 0.9rem; font-weight: 700; justify-content: center; margin-top: 0.7rem; min-height: 44px; }
+.when-open, .day-fold[open] > summary .when-closed, .day-fold[open] > summary .day-peek { display: none; }
+.day-fold[open] > summary .when-open { display: inline; }
+.day-chip.is-today { outline: 3px solid var(--ink); outline-offset: 2px; }
 .day-badge { align-items: center; background: var(--card); border: 6px solid var(--day); border-radius: 50%; color: var(--ink); display: flex; flex: none; font-size: 1.15rem; font-weight: 800; height: 3.6rem; justify-content: center; width: 3.6rem; }
 .day-heading { min-width: 0; }
 .day-date { color: var(--muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; margin: 0; }
@@ -105,7 +120,35 @@ ul.plain { list-style: none; margin: 0; padding: 0; }
 .btn { align-items: center; background: var(--card); border: 2px solid var(--edge); border-radius: 0.7rem; color: var(--link); display: inline-flex; font-weight: 700; min-height: 44px; font-size: 0.95rem; padding: 0 0.75rem; text-decoration: none; }
 .btn.pill { border-radius: 999px; color: var(--ink); font-size: 0.9rem; padding: 0 0.9rem; }
 .btn.phone { background: var(--accent); border-color: var(--accent); color: #fff; font-size: 1.2rem; }
-.todo-date { font-weight: 600; }
+[hidden] { display: none !important; }
+.todo-head, .days-bar { align-items: center; display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; justify-content: space-between; margin-bottom: 0.5rem; }
+.todo-head h2, .days-bar h2 { border-left: 0.5rem solid var(--rail); padding-left: 0.6rem; }
+.days-bar { margin-top: 2.25rem; }
+.days-bar .btn { color: var(--ink); font-size: 0.9rem; }
+.todo-progress { color: var(--rail); font-variant-numeric: tabular-nums; font-weight: 800; margin: 0; }
+.countdown { color: var(--ink); font-size: 1.05rem; font-weight: 800; margin: 0 0 0.25rem; }
+.todo-hint { font-size: 0.85rem; margin: 0 0 0.25rem; }
+main > section > h3.todo-group { margin: 1rem 0 0.4rem; }
+.todo-list { background: var(--card); border: 2px solid var(--edge); border-radius: 1rem; list-style: none; margin: 0; overflow: hidden; padding: 0; }
+.todo { column-gap: 0.7rem; display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); padding: 0.65rem 0.85rem; }
+.todo + .todo { border-top: 1px solid var(--line); }
+.todo-check { appearance: none; background: var(--card); border: 2.5px solid var(--edge); border-radius: 0.45rem; cursor: pointer; grid-column: 1; grid-row: 1; height: 1.6rem; margin: 0.1rem 0 0; position: relative; width: 1.6rem; }
+.todo-check:checked { background: var(--rail); border-color: var(--rail); }
+.todo-check:checked::after { border: solid #fff; border-width: 0 0.2rem 0.2rem 0; content: ""; height: 0.8rem; left: 0.42rem; position: absolute; top: 0.12rem; transform: rotate(45deg); width: 0.42rem; }
+.todo-check:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.todo-label { cursor: pointer; display: flex; flex-direction: column; gap: 0.15rem; grid-column: 2; grid-row: 1; min-height: 1.8rem; }
+.todo-title { color: var(--ink); font-weight: 700; line-height: 1.45; }
+.todo-dates { align-items: center; display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; }
+.todo-date { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; font-weight: 600; }
+.todo-left { background: var(--bg); border-radius: 999px; color: var(--muted); font-size: 0.8rem; font-weight: 700; padding: 0 0.5rem; }
+.is-soon .todo-left { background: var(--inferred-bg); color: var(--inferred); }
+.is-past .todo-left { background: var(--unconfirmed-bg); color: var(--unconfirmed); }
+.todo-check:checked + .todo-label .todo-title { color: var(--muted); text-decoration: line-through; }
+.todo-check:checked + .todo-label .todo-left { background: none; color: var(--muted); }
+.todo-more { grid-column: 2; margin: 0.15rem 0 0; }
+.todo-more > summary { color: var(--link); font-size: 0.85rem; font-weight: 700; padding: 0.2rem 0; }
+.suggestions .todo-list { margin-top: 0.5rem; }
+.pill-count { background: var(--accent); border-radius: 999px; color: var(--card); font-size: 0.72rem; font-variant-numeric: tabular-nums; line-height: 1.5; margin-left: 0.35rem; min-width: 1.4rem; padding: 0 0.35rem; text-align: center; }
 details { margin: 0.4rem 0; }
 summary { cursor: pointer; min-height: 1.6rem; }
 .suggestions > summary { font-weight: 600; padding: 0.4rem 0; }
@@ -211,18 +254,739 @@ li.connector .guide .sign { background: #16365c; border: 2px solid #fff; border-
 </div>
 <h1>2027 年 4 月東京親子行（2 大 1 小，錦糸町＋成田）</h1>
 </header>
-<nav class="jump" aria-label="快速跳轉">
+<nav class="jump" aria-label="快速跳轉" data-trip-start="2027-04-17" data-tz="Asia/Tokyo">
 <div class="jump-days">
 <a class="day-chip day-c0" href="#day-2027-04-17" aria-label="D1 4/17（六）">D1</a><a class="day-chip day-c1" href="#day-2027-04-18" aria-label="D2 4/18（日）">D2</a><a class="day-chip day-c2" href="#day-2027-04-19" aria-label="D3 4/19（一）">D3</a><a class="day-chip day-c3" href="#day-2027-04-20" aria-label="D4 4/20（二）">D4</a><a class="day-chip day-c4" href="#day-2027-04-21" aria-label="D5 4/21（三）">D5</a><a class="day-chip day-c5" href="#day-2027-04-22" aria-label="D6 4/22（四）">D6</a><a class="day-chip day-c6" href="#day-2027-04-23" aria-label="D7 4/23（五）">D7</a>
 </div>
 <div class="jump-links">
+<a class="pill" href="#todos">待辦<span class="pill-count" data-todo-left hidden></span></a>
 <a class="pill" href="#route-map">🚇 路線圖</a>
 <a class="pill" href="#practical">🆘 緊急／實用資訊</a>
-<a class="pill" href="#todos">待辦</a>
 <a class="pill budget-pill" href="#budget"><span>預算</span> <span class="nowrap">NT$46,843～78,225</span></a>
 </div>
 </nav>
 <main>
+<section id="todos" class="todos">
+<div class="todo-head">
+<h2>行前待辦</h2>
+<p class="todo-progress" data-todo-progress>共 6 件</p>
+</div>
+
+<p class="muted todo-hint">做完就打勾，打勾的紀錄只存在這支手機。</p>
+<h3 class="todo-group">2027 年 1 月</h3>
+<ul class="todo-list">
+<li class="todo" data-todo-date="2027-01-04">
+<input type="checkbox" class="todo-check" id="todo-todo-hp-ticket" data-todo-id="todo-hp-ticket">
+<label class="todo-label" for="todo-todo-hp-ticket"><span class="todo-title">買 4/20 哈利波特影城日期時段票（10:30 入場，2 大 1 小）</span><span class="todo-dates"><span class="todo-date">截止：2027-01-04</span></span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>開賣日官方沒有公布，以下是推論：官網目前賣到 2027-03-31，也就是賣到約 3 個月後；照這個節奏，4 月的票可能在 2027 年 1～2 月開賣。這只是從目前的販售範圍推的。官方說會在官方社群公告，從 2027 年 1 月起每週看一次官網，同時確認 4/20（二）有沒有營業。
+- 只認官網、日本 7-Eleven 與官網列出的正規代理店買的票
+- 不是記名票，但官方可能要求出示身分證件或付款的那張卡，所以要準備：付款的那張信用卡（由購票的大人帶著）、那位大人的護照、確認信或電子票，以及每位入場者的年齡區分
+- 票種：大人票 2 張、小人票 1 張（4～11 歲）
+- 時段選 10:30，備選 10:00 或 11:00
+- 不能退票、不能轉讓；改期要在原時段之前辦，每次 1,500 日圓</p>
+<p class="actions"><a class="btn" href="https://www.wbstudiotour.jp/tickets/" target="_blank" rel="noreferrer">東京哈利波特影城官方購票</a><a class="btn" href="https://www.wbstudiotour.jp/plan-your-visit/opening-times/" target="_blank" rel="noreferrer">營業時間與販售期間</a></p>
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>開賣日是推論：依據是官網目前只賣到 2027-03-31（約 3 個月後）；4/20 有沒有營業也還沒公布。</p>
+<p class="label">依據的假設</p><ul><li>東京哈利波特影城 2027-04-20（二）有營業。官網目前只賣到 2027-03-31，已公布的休館日有週二與週三，4 月的票何時開賣也還沒公布，影城商店跟著影城的營業時間。沒營業或買不到票時，改去 ASOBono!。</li></ul>
+<p class="label">資料來源</p><ul><li><a href="https://www.wbstudiotour.jp/plan-your-visit/opening-times/" rel="noreferrer">www.wbstudiotour.jp/plan-your-visit/opening-time…</a>　讀取於 2026-12-21 10:50</li><li><a href="https://www.wbstudiotour.jp/faq/" rel="noreferrer">www.wbstudiotour.jp/faq/</a>　讀取於 2026-12-21 10:50</li><li><a href="https://www.wbstudiotour.jp/tickets/" rel="noreferrer">www.wbstudiotour.jp/tickets/</a>　讀取於 2026-12-21 10:50</li><li><a href="https://www.wbstudiotour.jp/en/?p=5366" rel="noreferrer">www.wbstudiotour.jp/en/</a>　讀取於 2026-12-21 10:50</li></ul>
+</div>
+</details>
+</details>
+</li>
+</ul><h3 class="todo-group">2027 年 2 月</h3>
+<ul class="todo-list">
+<li class="todo" data-todo-date="2027-02-21">
+<input type="checkbox" class="todo-check" id="todo-todo-disney-ticket" data-todo-id="todo-disney-ticket">
+<label class="todo-label" for="todo-todo-disney-ticket"><span class="todo-title">買 4/21 東京迪士尼樂園 1DAY 護照（2 大 1 小）</span><span class="todo-dates"><span class="todo-date">開賣：2027-02-21 14:00（東京時間）</span><span class="todo-date">截止：2027-02-21</span></span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>每天 14:00 開賣兩個月後同一天的票，4/21 的票在 2027-02-21 14:00（日本時間，台灣 13:00）開賣。樂園現場不賣票，賣完就不能入園，所以開賣當下就要買。
+- 不用填每位同行者的護照資料；票綁在購票者的 MyDisney 帳號，再用 App 建立群組分享給同行者
+- 要準備：購票者的 MyDisney 帳號（開賣前先註冊）、付款工具（信用卡、PayPay 或 Alipay），以及每位入園者的年齡區分
+- 票種：大人票 2 張（18 歲以上）、小人票 1 張（4～11 歲，4 歲要買）
+- 最低價大人 8,900 日圓起、小人 5,300 日圓起，4/21 的實際價格看開賣時的日曆
+- 自己的因素不能取消或退款</p>
+<p class="actions"><a class="btn" href="https://www.tokyodisneyresort.jp/ticket/" target="_blank" rel="noreferrer">東京迪士尼度假區官方購票</a><a class="btn" href="https://www.tokyodisneyresort.jp/ticket/purchase.html" target="_blank" rel="noreferrer">官方購買方式說明</a></p>
+<details class="prov">
+<summary><span class="status status-verified">✓ 已查證</span><span class="prov-hint">來源</span></summary>
+<div class="prov-body">
+
+
+<p class="label">資料來源</p><ul><li><a href="https://faq.tokyodisneyresort.jp/answer/6a855865225a340f60ae87d1/" rel="noreferrer">faq.tokyodisneyresort.jp/answer/6a855865225a340f…</a>　讀取於 2026-12-21 10:50</li><li><a href="https://faq.tokyodisneyresort.jp/answer/67eaa66438a1ebab2162dd4e/" rel="noreferrer">faq.tokyodisneyresort.jp/answer/67eaa66438a1ebab…</a>　讀取於 2026-12-21 10:50</li><li><a href="https://plan.tokyodisneyresort.jp/guide-ticket-list.html?lang=ja" rel="noreferrer">plan.tokyodisneyresort.jp/guide-ticket-list.html</a>　讀取於 2026-12-21 10:50</li><li><a href="https://www.tokyodisneyresort.jp/ticket/purchase.html" rel="noreferrer">www.tokyodisneyresort.jp/ticket/purchase.html</a>　讀取於 2026-12-21 10:50</li></ul>
+</div>
+</details>
+</details>
+</li>
+</ul><h3 class="todo-group">2027 年 3 月</h3>
+<ul class="todo-list">
+<li class="todo" data-todo-date="2027-03-20">
+<input type="checkbox" class="todo-check" id="todo-todo-recheck-times" data-todo-id="todo-recheck-times">
+<label class="todo-label" for="todo-todo-recheck-times"><span class="todo-title">3 月中以後重查電車時刻、迪士尼當天時刻與 4/22 的巴士</span><span class="todo-dates"><span class="todo-date">截止：2027-03-20</span></span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>- JR 2027-03-13 改時刻：所有 JR 與私鐵的班次在 3 月中以後用 Yahoo 重查一次
+- 2027-03-08 左右：查迪士尼 4/21 的開園時間與夜間遊行時刻，重算當天的時間
+- 3/17 以後：核對 4/17 利木津巴士 20:00 那班，決定要不要上網預約
+- 4 月上旬：核對 4/22 東京站 10:20 的高速巴士，以及 outlet 往車站 13:23、14:20 的巴士</p>
+<p class="actions"><a class="btn" href="https://transit.yahoo.co.jp/" target="_blank" rel="noreferrer">Yahoo 路線查詢</a><a class="btn" href="https://www.tokyodisneyresort.jp/tdl/daily/calendar/20270421" target="_blank" rel="noreferrer">東京迪士尼樂園 4/21 當日資訊</a></p>
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>待確認：改點後的班次，以及迪士尼當天的時刻。</p>
+<p class="label">依據的假設</p><ul><li>JR 在 2027-03-13 改時刻，Yahoo 路線查詢目前用的是 2026 年 12 月的資料。各段電車的班次先照現在的時刻排，3 月中以後要全部重查一次。</li><li>東京迪士尼樂園 4/21 先用 9:00 開園、夜間遊行 19:30～20:15 來排。官方約在 2027-03-08 公布當天時刻與園內商店、餐廳的營業時間，公布後要重算。</li></ul>
+<p class="label">資料來源</p><ul><li><a href="https://www.jreast.co.jp/press/2026/20261211_ho02.pdf" rel="noreferrer">www.jreast.co.jp/press/2026/20261211_ho02.pdf</a>　讀取於 2026-12-17 08:12</li><li><a href="https://www.premiumoutlets.co.jp/shisui/access/bus_schedule_root1.html" rel="noreferrer">www.premiumoutlets.co.jp/shisui/access/bus_sched…</a>　讀取於 2026-12-21 10:40</li></ul>
+</div>
+</details>
+</details>
+</li><li class="todo" data-todo-date="2027-03-21">
+<input type="checkbox" class="todo-check" id="todo-todo-eastside-ps" data-todo-id="todo-eastside-ps">
+<label class="todo-label" for="todo-todo-eastside-ps"><span class="todo-title">預約 4/21 晚餐イーストサイド・カフェ（Priority Seating）</span><span class="todo-dates"><span class="todo-date">截止：2027-03-21</span></span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>攻略文章（castel）寫：一個月前的 10:00 起可以網路預約，到前一天 20:59 截止，要有官網帳號。所以 4/21 那天的預約約在 2027-03-21 10:00（日本時間）開放，以官方為準。預約 17:00。</p>
+<p class="actions"><a class="btn" href="https://www.tokyodisneyresort.jp/tdl/restaurant/menu/300/" target="_blank" rel="noreferrer">イーストサイド・カフェ 官方頁</a></p>
+<details class="prov">
+<summary><span class="status status-inferred">≈ 推論</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>開放時間是依攻略文章寫的「一個月前」推算。</p>
+
+<p class="label">資料來源</p><ul><li><a href="https://castel.jp/p/106" rel="noreferrer">castel.jp/p/106</a>　讀取於 2026-12-21 10:30</li></ul>
+</div>
+</details>
+</details>
+</li>
+</ul><h3 class="todo-group">2027 年 4 月</h3>
+<ul class="todo-list">
+<li class="todo" data-todo-date="2027-04-13">
+<input type="checkbox" class="todo-check" id="todo-todo-limon-tour" data-todo-id="todo-limon-tour">
+<label class="todo-label" for="todo-todo-limon-tour"><span class="todo-title">訂 4/19 LIMON 富士山河口湖一日團（含自助午餐，2 大 1 小）</span><span class="todo-dates"><span class="todo-date">截止：2027-04-13</span></span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>現在已經可以訂。Travelko 的日曆有 2027-04-19 的價格（大人 9,800、小孩 8,800 日圓），空位要按「空席確認」查。報名截止是 2027-04-16 11:00（日本時間）。在 VELTRA 訂的話，2027-04-13（二）18:00 以後取消要收全額，這也是決定要不要改走天氣備案的最後期限。
+- 要不要填每位參加者的實名：官方未說明（試過 VELTRA 與 Travelko 的商品頁，VELTRA 常見問題頁回 403）
+- 要準備：每位參加者的年齡區分（大人 13 歲以上、小孩 3～12 歲），以及訂購畫面如果要填姓名，要用和護照一致的羅馬拼音
+- 15 歲以下要由家長報名並同行；小孩和父母同行時是否也要交「18 歲未滿家長同意書」，訂之前問清楚
+- 訂之前打 06-4805-7100 一起問：摺疊推車能不能放巴士行李廂與計程車、當天早上的緊急聯絡電話</p>
+<p class="actions"><a class="btn" href="https://www.veltra.com/jp/japan/tokyo/a/180706" target="_blank" rel="noreferrer">VELTRA 商品頁（LIMON 委託販售）</a><a class="btn" href="https://www.tour.ne.jp/j_bustour/48549505/" target="_blank" rel="noreferrer">Travelko 商品頁（課程代碼 HG-N005-107218）</a></p>
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>待確認：要不要填實名、要不要交家長同意書，以及推車能不能上車。</p>
+<p class="label">依據的假設</p><ul><li>LIMON 團在 VELTRA 或 Travelko 訂（LIMON 沒有自己的訂購網頁，這兩個是委託販售的平台）。要不要填每位參加者的實名，官方沒說明；假設小孩跟父母同行時不用交「18 歲未滿家長同意書」，訂之前打 06-4805-7100 確認。</li><li>假設 LIMON 團可以把摺疊推車放進巴士行李廂與計程車，訂之前要向 LIMON（06-4805-7100）確認。如果不行，改選明寫推車可以上車的 Japan Holiday Travel 團，並跳過新倉山的石階那一站。</li></ul>
+<p class="label">資料來源</p><ul><li><a href="https://www.veltra.com/jp/japan/tokyo/a/180706" rel="noreferrer">www.veltra.com/jp/japan/tokyo/a/180706</a>　讀取於 2026-12-21 10:50</li><li><a href="https://www.tour.ne.jp/j_bustour/48549505/" rel="noreferrer">www.tour.ne.jp/j_bustour/48549505/</a>　讀取於 2026-12-21 10:50</li><li><a href="https://www.tour.ne.jp/company/1767/" rel="noreferrer">www.tour.ne.jp/company/1767/</a>　讀取於 2026-12-21 10:50</li></ul>
+</div>
+</details>
+</details>
+</li><li class="todo" data-todo-date="2027-04-15">
+<input type="checkbox" class="todo-check" id="todo-todo-kawatoyo-check" data-todo-id="todo-kawatoyo-check">
+<label class="todo-label" for="todo-todo-kawatoyo-check"><span class="todo-title">確認川豊本店仍在營業，並問入口有沒有階梯</span><span class="todo-dates"><span class="todo-date">截止：2027-04-15</span></span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>官網這次連線逾時，標為「仍在營業未確認」。出發前看一次官網，或打 0476-22-2711 確認有營業，並問入口有沒有階梯、推車能不能進店（Tabelog 寫可以，Hot Pepper 寫沒有無障礙設施）。</p>
+<p class="actions"><a class="btn" href="https://www.unagi-kawatoyo.com/" target="_blank" rel="noreferrer">川豊本店官網</a></p>
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>仍在營業未確認。</p>
+<p class="label">依據的假設</p><ul><li>川豊本店仍在營業：官網連線逾時，也找不到官方社群，所以標「仍在營業未確認」；Tabelog 上看得到 2026-11 的評論。出發前再看一次官網或打電話確認。</li><li>多數排定的餐廳與商店能不能把推車推進店內查不到。替代做法：出發前打電話問；店內太擠時，由一位大人在店外顧推車，或把推車摺起來。</li></ul>
+<p class="label">資料來源</p><ul><li><a href="https://tabelog.com/en/chiba/A1204/A120401/12000709/" rel="noreferrer">tabelog.com/en/chiba/A1204/A120401/12000709/</a>　讀取於 2026-12-21 10:30</li><li><a href="https://www.hotpepper.jp/strJ000102843/" rel="noreferrer">www.hotpepper.jp/strJ000102843/</a>　讀取於 2026-12-21 10:30</li></ul>
+</div>
+</details>
+</details>
+</li>
+</ul>
+<details class="suggestions">
+<summary>補充建議（36 條）</summary>
+<p class="muted">這些是審核員額外提出的建議，出發前可以逐條確認。</p>
+<ul class="todo-list">
+<li class="todo">
+<input type="checkbox" class="todo-check" id="todo-sights-s1" data-todo-id="sights-s1">
+<label class="todo-label" for="todo-sights-s1"><span class="todo-title">葛西臨海水族園那段寫「新水族園是新蓋在隔壁，不是關掉現在的館」，但研究結果引用的官網與都廳新聞稿都沒這樣寫（我重讀過，官網用的詞是 2028 年「リニューアルオープン」）。建議改寫成「現館閉館時間未公布」，並在 2027 年 3 月看一次官網的リニューアル特設頁，確認 4/19 還開著。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「景點與時段」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-sights-s2" data-todo-id="sights-s2">
+<label class="todo-label" for="todo-sights-s2"><span class="todo-title">4/20 寄宅急便的時段順序要調整：大行李在住處，所以應該先回住處拿行李再去便利商店寄，或請大和運輸到住處收件，不要排成吃完晚餐直接去寄。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「景點與時段」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-sights-s3" data-todo-id="sights-s3">
+<label class="todo-label" for="todo-sights-s3"><span class="todo-title">4/22 想參加 15:00 的護摩，要在 14:45 前到御護摩受付所。現在的排法是 15:00 才走到寺院，想參加的話要把 outlet 提早 15～20 分鐘離開。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「景點與時段」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-sights-s4" data-todo-id="sights-s4">
+<label class="todo-label" for="todo-sights-s4"><span class="todo-title">從 2027 年 1 月起每週看一次哈利波特影城官網，確認 4/20 有沒有營業。萬一休館，擁有者要決定和其他天對調，例如改到 4/18（日）。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「景點與時段」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-sights-s5" data-todo-id="sights-s5">
+<label class="todo-label" for="todo-sights-s5"><span class="todo-title">4/18 的雨天備案ちきゅうのにわ、4/20 的 ASOBono 與 4/22 的 Skids Garden，票價都是上次讀到的或頁面沒列，出發前用官方價格表再確認一次。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「景點與時段」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-sights-s6" data-todo-id="sights-s6">
+<label class="todo-label" for="todo-sights-s6"><span class="todo-title">晴空塔官方 FAQ 寫「土日祝日は午前9時台がおすすめ」，可以把這句補進 4/18 的人潮說明，當作避開下午人潮的佐證。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「景點與時段」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-transport-s1" data-todo-id="transport-s1">
+<label class="todo-label" for="todo-transport-s1"><span class="todo-title">outlet 到 JR 酒々井站的路線巴士，官網寫約 15 分（審核員重讀確認），研究結果寫 10 分（14:20→14:30、13:23→13:33）。改成約 15 分，仍接得上 14:56 與 13:56 的 JR。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「交通」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-transport-s2" data-todo-id="transport-s2">
+<label class="todo-label" for="todo-transport-s2"><span class="todo-title">補註 JR 成田線（佐倉到成田、成田到空港第２ビル）沒有路線代號與站編號，也沒有官方的路線顏色，給讀者看時才不會以為漏寫。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「交通」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-transport-s3" data-todo-id="transport-s3">
+<label class="todo-label" for="todo-transport-s3"><span class="todo-title">4/22 雨天備案：14:30 從永旺坐巴士到京成成田約 14:45，再推車走表參道 20～25 分，會在 15:00 之後到寺，最後一場護摩趕不上。建議改成 14:15 離開永旺，或直接坐計程車到寺。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「交通」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-transport-s4" data-todo-id="transport-s4">
+<label class="todo-label" for="todo-transport-s4"><span class="todo-title">4/19 早上的計程車：單項寫 2,600～3,500 日圓加 App 費約 500 日圓，交通費總計卻寫 3,000～5,000 日圓，兩處的範圍要統一。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「交通」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-transport-s5" data-todo-id="transport-s5">
+<label class="todo-label" for="todo-transport-s5"><span class="todo-title">交通費總計可以加上 4/22 小孩佔位時的巴士票（高速巴士 650、路線巴士 160 日圓）。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「交通」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-transport-s6" data-todo-id="transport-s6">
+<label class="todo-label" for="todo-transport-s6"><span class="todo-title">補寫 4/23 早上在飯店哪裡上接駁車（例如飯店門口），並提早 10 分鐘到。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「交通」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-transport-s7" data-todo-id="transport-s7">
+<label class="todo-label" for="todo-transport-s7"><span class="todo-title">出發前用 Yamato 官方運費表再核對一次 160 與 180 尺寸的運費，打電話給飯店時一併確認寄件單的寫法。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「交通」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-restaurants-s1" data-todo-id="restaurants-s1">
+<label class="todo-label" for="todo-restaurants-s1"><span class="todo-title">統整時要把 4/22 景點時段的晚餐改成 16:00～16:50 在川豊吃，並把表參道逛街與到飯店的時間（約 18:30）同步過去，免得兩個項目寫的時段不一致。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「餐廳」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-restaurants-s2" data-todo-id="restaurants-s2">
+<label class="todo-label" for="todo-restaurants-s2"><span class="todo-title">4/17 的 Cestee 頁寫 4F 那家 24 小時營業，沒寫日期，和官方及 NearMe 不一致；不影響約 19:30 的購買時段，行前在現場看營業時間就好。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「餐廳」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-restaurants-s3" data-todo-id="restaurants-s3">
+<label class="todo-label" for="todo-restaurants-s3"><span class="todo-title">出發前打電話給各店，確認推車能不能推進店，特別是川豊（0476-22-2711）入口有沒有階梯。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「餐廳」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-restaurants-s4" data-todo-id="restaurants-s4">
+<label class="todo-label" for="todo-restaurants-s4"><span class="todo-title">2027-03-21 10:00（日本時間）開放イーストサイド・カフェ的 Priority Seating 預約，記得訂位。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「餐廳」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-shopping-s1" data-todo-id="shopping-s1">
+<label class="todo-label" for="todo-shopping-s1"><span class="todo-title">迪士尼清單第 8 項（シュガー・ラッシュ相關商品）沒有價格，實際能用的是另外 7 項。等官方公布新商店的商品後再補；其他 7 項的價格來自 castel 的攻略文章，出發前用官方 App 核對。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「購物」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-shopping-s2" data-todo-id="shopping-s2">
+<label class="todo-label" for="todo-shopping-s2"><span class="todo-title">2F 甜點區寫「推估可以推著買」，最好也補上和其他店一樣的退路：太擠時一位大人在店外顧推車。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「購物」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-shopping-s3" data-todo-id="shopping-s3">
+<label class="todo-label" for="todo-shopping-s3"><span class="todo-title">DiverCity 寫「出入口與樓層之間都搭電梯，走無階梯路線」，但沒附無障礙來源。可以補商場官方或東京都無障礙資訊（daredemo-tokyo）的頁面。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「購物」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-shopping-s4" data-todo-id="shopping-s4">
+<label class="todo-label" for="todo-shopping-s4"><span class="todo-title">DiverCity 的トイザらス是給大人的玩具店（キダルト）。研究結果已經提醒不要期待幼兒玩具，行前可以再跟擁有者說一次，免得到了才失望。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「購物」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-shopping-s5" data-todo-id="shopping-s5">
+<label class="todo-label" for="todo-shopping-s5"><span class="todo-title">無印良品 錦糸町パルコ（有空再去）的營業時間是 12/17 讀到的，出發前再看一次官網。推車那一欄也補上和其他店一樣的退路。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「購物」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-shopping-s6" data-todo-id="shopping-s6">
+<label class="todo-label" for="todo-shopping-s6"><span class="todo-title">酒々井 outlet 2 月休館日的來源不一致（流通新聞寫 2027-02-25，LIVE JAPAN 寫每年 2 月第 3 個週四），不影響 4/22，但彙整時可以註明。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「購物」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-shopping-s7" data-todo-id="shopping-s7">
+<label class="todo-label" for="todo-shopping-s7"><span class="todo-title">把 4/23 退稅確認多留 30 分鐘的事告訴交通項目，讓到機場的時間一起算進去。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「購物」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-practical-s1" data-todo-id="practical-s1">
+<label class="todo-label" for="todo-practical-s1"><span class="todo-title">河口湖站的電話雖然查不到，可以補富士山麓電氣鐵道官網的「お問い合わせ」頁（https://www.fujikyu-railway.jp/qanda/#inquiry），把鐵道公司的聯絡電話當備用。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「實用資訊」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-practical-s2" data-todo-id="practical-s2">
+<label class="todo-label" for="todo-practical-s2"><span class="todo-title">ハイランドリゾート的 0555-22-1000 官網寫是訂房受理電話（9:00～20:00）。團體午餐時走散，主要還是打給 LIMON，現在的寫法已經是這樣，維持即可。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「實用資訊」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-practical-s3" data-todo-id="practical-s3">
+<label class="todo-label" for="todo-practical-s3"><span class="todo-title">忍野八海、遊覽船、世界遺產中心這 3 筆還沿用 12/17 讀到的資料，出發前可以再重讀一次官方頁確認。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「實用資訊」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-tickets-s1" data-todo-id="tickets-s1">
+<label class="todo-label" for="todo-tickets-s1"><span class="todo-title">Travelko（tour.ne.jp）是旅遊比價網站。在 Travelko 訂的話，要確認實際下單的販售業者，以及它的取消規定。這個方案用 PEX 票價，取消規定和一般不同。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「票券預購」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-tickets-s2" data-todo-id="tickets-s2">
+<label class="todo-label" for="todo-tickets-s2"><span class="todo-title">迪士尼 4/21 的票 2027-02-21 開賣，開賣前先註冊好 MyDisney 帳號，並記下台灣時間 13:00 的開賣提醒。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「票券預購」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-tickets-s3" data-todo-id="tickets-s3">
+<label class="todo-label" for="todo-tickets-s3"><span class="todo-title">晴空塔如果要先在網路買，要注意入場日前 30 天內取消就收手續費，以購買頁的規定為準。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「票券預購」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-tickets-s4" data-todo-id="tickets-s4">
+<label class="todo-label" for="todo-tickets-s4"><span class="todo-title">迪士尼官網主站這次連線逾時，2027-02 開賣前再看一次官網購票頁，確認 4/21 的票價與購票流程。</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「票券預購」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-weather-s1" data-todo-id="weather-s1">
+<label class="todo-label" for="todo-weather-s1"><span class="todo-title">成田 AMeDAS 的統計期間是 2003～2020 年，東京與河口湖是 1991～2020 年；寫進行程時可以註明年份不同，數字只能約略比較</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「天氣與氣候」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-weather-s2" data-todo-id="weather-s2">
+<label class="todo-label" for="todo-weather-s2"><span class="todo-title">富士市《富士山見えた割合カレンダー》上 4/19 的 28.9% 沒有寫算法，行程上最好以 4 月 8 時的 35 年統計 36.3% 為主，28.9% 只當參考</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「天氣與氣候」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-weather-s3" data-todo-id="weather-s3">
+<label class="todo-label" for="todo-weather-s3"><span class="todo-title">推車穿著跟大人一樣多屬推論（iko-yo 讀取被擋，HTTP 403），行前可以找其他育兒來源佐證，或依當天孩子的狀況增減</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「天氣與氣候」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-weather-s4" data-todo-id="weather-s4">
+<label class="todo-label" for="todo-weather-s4"><span class="todo-title">行前待辦：出發前一週起看氣象廳與 tenki.jp 的 2 週預報；4/19 前一天再看河口湖的即時影像與雲量預報</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「天氣與氣候」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li><li class="todo">
+<input type="checkbox" class="todo-check" id="todo-weather-s5" data-todo-id="weather-s5">
+<label class="todo-label" for="todo-weather-s5"><span class="todo-title">東京 7 天遇到 1～2 個雨天是依比例推算的，行程頁上要寫清楚這不是預報</span></label>
+<details class="todo-more">
+<summary>看說明</summary>
+<p>審核員對「天氣與氣候」的補充建議，出發前確認</p>
+
+<details class="prov">
+<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
+<div class="prov-body">
+<p>審核員的補充建議，尚未查證</p>
+
+
+</div>
+</details>
+</details>
+</li>
+</ul>
+</details>
+</section>
+<div class="days-bar">
+<h2>每日行程</h2>
+<button type="button" class="btn" data-expand-all hidden>全部展開</button>
+</div>
 <section id="day-2027-04-17" class="day day-c0">
 <header class="day-head">
 <span class="day-badge">D1</span>
@@ -231,6 +995,11 @@ li.connector .guide .sign { background: #16365c; border: 2px solid #fff; border-
 <h2>抵達日：成田 → 錦糸町（利木津巴士＋半藏門線）</h2>
 </div>
 </header>
+<details class="day-fold">
+<summary class="day-summary">
+<span class="day-peek"><span class="peek-item"><span class="time">15:00</span><span class="peek-title">去程航班（航空公司、班次與起飛時間已隱藏）</span></span><span class="peek-item"><span class="time">19:00</span><span class="peek-title">入境、領行李與推車</span></span><span class="peek-item"><span class="time">19:30</span><span class="peek-title">晚餐：第 2 航廈本館 4F 7-Eleven 買便當帶走</span></span><span class="peek-item"><span class="time">20:00</span><span class="peek-title">利木津巴士：第 2 航廈 → T-CAT（箱崎）</span></span><span class="peek-item"><span class="time">21:05</span><span class="peek-title">T-CAT → 半藏門線水天宮前 → 錦糸町</span></span><span class="peek-item"><span class="time">21:45</span><span class="peek-title">入住錦糸町住宿（已隱藏）</span></span></span>
+<span class="day-toggle"><span class="when-closed">展開這天的詳細行程</span><span class="when-open">收合這天</span></span>
+</summary>
 <div class="weather"><strong>歷年平均</strong>　最高 19.7°C／最低 10.1°C<br><span class="muted">東京平年值：最高 19.7℃、最低 10.1℃。晚上抵達時約 10～11℃，大人穿防風外套，小孩加外套，推車蓋薄毯。</span><details class="weather-source"><summary>來源</summary><ul><li><a href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php?prec_no=44&amp;block_no=47662&amp;year=&amp;month=4&amp;day=&amp;view=" rel="noreferrer">www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php</a>　讀取於 2026-12-21 10:16</li></ul></details></div>
 
 <ol class="route">
@@ -491,6 +1260,7 @@ li.connector .guide .sign { background: #16365c; border: 2px solid #fff; border-
 </div>
 </li>
 </ol>
+</details>
 </section>
 <section id="day-2027-04-18" class="day day-c1">
 <header class="day-head">
@@ -500,6 +1270,11 @@ li.connector .guide .sign { background: #16365c; border: 2px solid #fff; border-
 <h2>淺草寺 → 花やしき → 晴空塔與 Solamachi</h2>
 </div>
 </header>
+<details class="day-fold">
+<summary class="day-summary">
+<span class="day-peek"><span class="peek-item"><span class="time">08:30</span><span class="peek-title">都營巴士都08：錦糸町 → 二天門（淺草寺東側）</span></span><span class="peek-item"><span class="time">09:10</span><span class="peek-title">淺草寺</span></span><span class="peek-item"><span class="time">10:00</span><span class="peek-title">淺草花やしき（開園就入園）</span></span><span class="peek-item"><span class="time">11:45</span><span class="peek-title">都營巴士都08：淺草二丁目 → 晴空塔（全天唯一一趟淺草到晴空塔的移動）</span></span><span class="peek-item"><span class="time">12:25</span><span class="peek-title">午餐：洋食屋 銀座グリルカーディナル（Solamachi 7F）</span></span><span class="peek-item"><span class="time">13:30</span><span class="peek-title">東京晴空塔 天望甲板（13:30 的時段）</span></span><span class="peek-item"><span class="time">15:10</span><span class="peek-title">ポケモンセンター與ガシャポンバンダイオフィシャルショップ（東側 4F）</span></span><span class="peek-item"><span class="time">15:50</span><span class="peek-title">トミカ・プラレールショップ（西側 3F）</span></span><span class="peek-item"><span class="time">16:15</span><span class="peek-title">在 Solamachi 3F 休息</span></span><span class="peek-item"><span class="time">16:35</span><span class="peek-title">伴手禮：2F 甜點區與 1F 空の小町</span></span><span class="peek-item"><span class="time">17:00</span><span class="peek-title">晚餐：おぼんdeごはん（Solamachi 6F）</span></span><span class="peek-item"><span class="time">18:11</span><span class="peek-title">都營巴士都08：晴空塔 → 錦糸町</span></span><span class="peek-item"><span class="time">18:50</span><span class="peek-title">無印良品 アルカキット錦糸町（6F）</span></span><span class="peek-item"><span class="time">19:35</span><span class="peek-title">回到錦糸町住處</span></span></span>
+<span class="day-toggle"><span class="when-closed">展開這天的詳細行程</span><span class="when-open">收合這天</span></span>
+</summary>
 <div class="weather"><strong>歷年平均</strong>　最高 19.8°C／最低 10.3°C<br><span class="muted">東京平年值：最高 19.8℃、最低 10.3℃。白天穿長袖加薄外套，早晚加防風外套。4 月約 1/3 的日子下雨，帶折傘、小孩雨衣與推車雨罩。</span><details class="weather-source"><summary>來源</summary><ul><li><a href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php?prec_no=44&amp;block_no=47662&amp;year=&amp;month=4&amp;day=&amp;view=" rel="noreferrer">www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php</a>　讀取於 2026-12-21 10:16</li></ul></details></div>
 <input type="checkbox" id="rain-2027-04-18" class="rain-input">
 <label for="rain-2027-04-18" class="rain-switch"><span class="switch-track" aria-hidden="true"></span><span><strong>下雨了，改走雨備</strong><small>雨天備案：ちきゅうのにわ 東京ソラマチ店（室內遊戲場）</small></span></label>
@@ -979,6 +1754,7 @@ li.connector .guide .sign { background: #16365c; border: 2px solid #fff; border-
 </div>
 </li>
 </ol>
+</details>
 </section>
 <section id="day-2027-04-19" class="day day-c2">
 <header class="day-head">
@@ -988,6 +1764,11 @@ li.connector .guide .sign { background: #16365c; border: 2px solid #fff; border-
 <h2>富士山河口湖一日團（LIMON，八重洲出發）</h2>
 </div>
 </header>
+<details class="day-fold">
+<summary class="day-summary">
+<span class="day-peek"><span class="peek-item"><span class="time">07:00</span><span class="peek-title">計程車：錦糸町 → 東京 Midtown 八重洲（巴士總站地下 B）</span></span><span class="peek-item"><span class="time">07:50</span><span class="peek-title">富士山河口湖一日團（LIMON／神姬觀光，含自助午餐）</span></span><span class="peek-item"><span class="time">18:55</span><span class="peek-title">晚餐：つばめグリル 大丸東京店（大丸東京 12F）</span></span><span class="peek-item"><span class="time">20:05</span><span class="peek-title">總武線快速：東京 → 錦糸町</span></span><span class="peek-item"><span class="time">20:25</span><span class="peek-title">回到錦糸町住處</span></span></span>
+<span class="day-toggle"><span class="when-closed">展開這天的詳細行程</span><span class="when-open">收合這天</span></span>
+</summary>
 <div class="weather"><strong>歷年平均</strong>　最高 16.7°C／最低 4.6°C・降雨 3.6 mm<br><span class="muted">河口湖平年值：最高 16.7℃、最低 4.6℃，比東京冷約 4～6℃。大人穿長袖打底、毛衣或刷毛、防風外套或薄羽絨；小孩穿長袖內衣、薄刷毛、防風外套或薄羽絨、厚襪，另帶薄毛帽、手套與推車毯。7:00 出門時東京約 10℃，也要穿外套。看得到富士山的機率：南側富士市的紀錄是 4 月上午 8 時約 36% 的日子看得到全貌，4/19 的日曆比例是 28.9%，上午比下午容易看到。</span><details class="weather-source"><summary>來源</summary><ul><li><a href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php?prec_no=49&amp;block_no=47640&amp;year=&amp;month=4&amp;day=&amp;view=" rel="noreferrer">www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php</a>　讀取於 2026-12-21 10:16</li></ul></details></div>
 <input type="checkbox" id="rain-2027-04-19" class="rain-input">
 <label for="rain-2027-04-19" class="rain-switch"><span class="switch-track" aria-hidden="true"></span><span><strong>下雨了，改走雨備</strong><small>天氣備案：葛西臨海水族園 → 葛西臨海公園 → DiverCity Tokyo Plaza</small></span></label>
@@ -1264,6 +2045,7 @@ li.connector .guide .sign { background: #16365c; border: 2px solid #fff; border-
 </div>
 </li>
 </ol>
+</details>
 </section>
 <section id="day-2027-04-20" class="day day-c3">
 <header class="day-head">
@@ -1273,6 +2055,11 @@ li.connector .guide .sign { background: #16365c; border: 2px solid #fff; border-
 <h2>東京哈利波特影城＋晚上寄宅急便到成田</h2>
 </div>
 </header>
+<details class="day-fold">
+<summary class="day-summary">
+<span class="day-peek"><span class="peek-item"><span class="time">09:00</span><span class="peek-title">錦糸町 → 東中野（JR）→ 豊島園（大江戶線）</span></span><span class="peek-item"><span class="time">10:30</span><span class="peek-title">東京哈利波特影城（10:30 入場，前半段）</span></span><span class="peek-item"><span class="time">12:15</span><span class="peek-title">午餐：Backlot Cafe（影城館內）</span></span><span class="peek-item"><span class="time">13:15</span><span class="peek-title">東京哈利波特影城（後半段）</span></span><span class="peek-item"><span class="time">14:30</span><span class="peek-title">影城主商店（Studio Shop）買影城商品，順便休息</span></span><span class="peek-item"><span class="time">15:16</span><span class="peek-title">豊島園 → 東中野（大江戶線）→ 錦糸町（JR）</span></span><span class="peek-item"><span class="time">16:10</span><span class="peek-title">在錦糸町休息</span></span><span class="peek-item"><span class="time">16:35</span><span class="peek-title">アカチャンホンポ アルカキット錦糸町店（5F）：買親子用品</span></span><span class="peek-item"><span class="time">17:15</span><span class="peek-title">晚餐：不二家レストラン アルカキット錦糸町店（10F）</span></span><span class="peek-item"><span class="time">18:15</span><span class="peek-title">寄宅急便：大行李寄到成田住宿（指定 4/22 送達）</span></span><span class="peek-item"><span class="time">18:45</span><span class="peek-title">回到錦糸町住處</span></span></span>
+<span class="day-toggle"><span class="when-closed">展開這天的詳細行程</span><span class="when-open">收合這天</span></span>
+</summary>
 <div class="weather"><strong>歷年平均</strong>　最高 20.1°C／最低 10.6°C<br><span class="muted">東京平年值：最高 20.1℃、最低 10.6℃。影城大部分在室內；早上出門帶薄外套。</span><details class="weather-source"><summary>來源</summary><ul><li><a href="https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php?prec_no=44&amp;block_no=47662&amp;year=&amp;month=4&amp;day=&amp;view=" rel="noreferrer">www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php</a>　讀取於 2026-12-21 10:16</li></ul></details></div>
 <input type="checkbox" id="rain-2027-04-20" class="rain-input">
 <label for="rain-2027-04-20" class="rain-switch"><span class="switch-track" aria-hidden="true"></span><span><strong>下雨了，改走雨備</strong><small>備案：東京巨蛋城 ASOBono!（室內遊戲場）</small></span></label>
@@ -1710,6 +2497,7 @@ li.connector .guide .sign { background: #16365c; border: 2px solid #fff; border-
 </div>
 </li>
 </ol>
+</details>
 </section>
 <section id="day-2027-04-21" class="day day-c4">
 <header class="day-head">
@@ -1719,6 +2507,11 @@ li.connector .guide .sign { background: #16365c; border: 2px solid #fff; border-
 <h2>東京迪士尼樂園（開園入園、看完夜間遊行）</h2>
 </div>
 </header>
+<details class="day-fold">
+<summary class="day-summary">
+<span class="day-peek"><span class="peek-item"><span class="time">07:15</span><span class="peek-title">錦糸町 → 西船橋（JR 總武線各停）→ 舞浜（武藏野線）</span></span><span class="peek-item"><span class="time">08:15</span><span class="peek-title">東京迪士尼樂園：排隊、開園入園</span></span><span class="peek-item"><span class="time">11:00</span><span class="peek-title">午餐：クイーン・オブ・ハートのバンケットホール（夢幻樂園）</span></span><span class="peek-item"><span class="time">12:00</span><span class="peek-title">東京迪士尼樂園：下午遊玩與休息</span></span><span class="peek-item"><span class="time">17:00</span><span class="peek-title">晚餐：イーストサイド・カフェ（世界市集）</span></span><span class="peek-item"><span class="time">18:00</span><span class="peek-title">在世界市集買迪士尼商品</span></span><span class="peek-item"><span class="time">18:30</span><span class="peek-title">夜間遊行「エレクトリカルパレード・ドリームライツ」</span></span><span class="peek-item"><span class="time">20:20</span><span class="peek-title">舞浜 → 西船橋（武藏野線）→ 錦糸町（JR 總武線各停）</span></span><span class="peek-item"><span class="time">21:50</span><span class="peek-title">回到錦糸町住處</span></span></span>
+<span class="day-toggle"><span class="when-closed">展開這天的詳細行程</span><span class="when-open">收合這天</span></span>
+</summary>
 <div class="weather"><strong>歷年平均</strong>　最高 18.9°C／最低 11.4°C・降雨 3.4 mm<br><span class="muted">附近江戶川臨海測站的平年值：最高 18.9℃、最低 11.4℃，4 月平均風速 4.4 m/s，比市區風大。白天可以只穿長袖；夜間遊行後推估約 12～15℃，要加防風外套，小孩加毯子，推車加擋風罩。</span><details class="weather-source"><summary>來源</summary><ul><li><a href="https://www.data.jma.go.jp/stats/etrn/view/nml_amd_d.php?prec_no=44&amp;block_no=0370&amp;year=&amp;month=4&amp;day=&amp;view=" rel="noreferrer">www.data.jma.go.jp/stats/etrn/view/nml_amd_d.php</a>　讀取於 2026-12-21 10:24</li></ul></details></div>
 <input type="checkbox" id="rain-2027-04-21" class="rain-input">
 <label for="rain-2027-04-21" class="rain-switch"><span class="switch-track" aria-hidden="true"></span><span><strong>下雨了，改走雨備</strong><small>雨天備案：IKSPIARI（舞濱站旁的室內商場）</small></span></label>
@@ -2087,6 +2880,7 @@ li.connector .guide .sign { background: #16365c; border: 2px solid #fff; border-
 </div>
 </li>
 </ol>
+</details>
 </section>
 <section id="day-2027-04-22" class="day day-c5">
 <header class="day-head">
@@ -2096,6 +2890,11 @@ li.connector .guide .sign { background: #16365c; border: 2px solid #fff; border-
 <h2>酒々井 outlet → 成田山新勝寺 → 表參道 → 成田住宿</h2>
 </div>
 </header>
+<details class="day-fold">
+<summary class="day-summary">
+<span class="day-peek"><span class="peek-item"><span class="time">09:30</span><span class="peek-title">總武線快速：錦糸町 → 東京，走到八重洲巴士總站 A02</span></span><span class="peek-item"><span class="time">10:20</span><span class="peek-title">高速巴士（犬吠号）：八重洲 A02 → 酒々井 Premium Outlets</span></span><span class="peek-item"><span class="time">11:15</span><span class="peek-title">酒々井 Premium Outlets：買大人與小孩的衣服和鞋子</span></span><span class="peek-item"><span class="time">12:45</span><span class="peek-title">午餐：すし銚子丸 酒々井プレミアム・アウトレット店</span></span><span class="peek-item"><span class="time">13:45</span><span class="peek-title">outlet 補買，走到第 1 停車場的計程車乘車處</span></span><span class="peek-item"><span class="time">14:15</span><span class="peek-title">計程車：outlet → 成田山新勝寺</span></span><span class="peek-item"><span class="time">14:40</span><span class="peek-title">參拜成田山新勝寺（15:00 最後一場護摩可以參加）</span></span><span class="peek-item"><span class="time">16:00</span><span class="peek-title">晚餐（提早）：川豊本店的鰻魚飯</span></span><span class="peek-item"><span class="time">16:50</span><span class="peek-title">成田山表參道：往車站方向邊走邊逛、買伴手禮</span></span><span class="peek-item"><span class="time">17:30</span><span class="peek-title">在京成成田站一帶休息</span></span><span class="peek-item"><span class="time">18:05</span><span class="peek-title">京成本線：京成成田 → 空港第２ビル，走到飯店接駁車乘車處</span></span><span class="peek-item"><span class="time">18:45</span><span class="peek-title">飯店接駁車：第 2 航廈 → 成田住宿</span></span><span class="peek-item"><span class="time">19:00</span><span class="peek-title">入住成田住宿（已隱藏），在櫃台領宅急便的行李</span></span></span>
+<span class="day-toggle"><span class="when-closed">展開這天的詳細行程</span><span class="when-open">收合這天</span></span>
+</summary>
 <div class="weather"><strong>歷年平均</strong>　最高 19.2°C／最低 8.9°C・降雨 3.7 mm<br><span class="muted">成田平年值：最高 19.2℃、最低 8.9℃，早晚比東京低約 2℃。outlet 與表參道都是露天，白天穿長袖加薄外套，晚上在飯店與接駁車之間要穿外套。</span><details class="weather-source"><summary>來源</summary><ul><li><a href="https://www.data.jma.go.jp/stats/etrn/view/nml_amd_d.php?prec_no=45&amp;block_no=0378&amp;year=&amp;month=4&amp;day=&amp;view=" rel="noreferrer">www.data.jma.go.jp/stats/etrn/view/nml_amd_d.php</a>　讀取於 2026-12-21 10:18</li></ul></details></div>
 <input type="checkbox" id="rain-2027-04-22" class="rain-input">
 <label for="rain-2027-04-22" class="rain-switch"><span class="switch-track" aria-hidden="true"></span><span><strong>下雨了，改走雨備</strong><small>雨天備案：永旺夢樂城成田與室內遊戲場 Skids Garden</small></span></label>
@@ -2665,6 +3464,7 @@ li.connector .guide .sign { background: #16365c; border: 2px solid #fff; border-
 </div>
 </li>
 </ol>
+</details>
 </section>
 <section id="day-2027-04-23" class="day day-c6">
 <header class="day-head">
@@ -2674,6 +3474,11 @@ li.connector .guide .sign { background: #16365c; border: 2px solid #fff; border-
 <h2>離開日：飯店接駁車 → 第 2 航廈 → 回台灣</h2>
 </div>
 </header>
+<details class="day-fold">
+<summary class="day-summary">
+<span class="day-peek"><span class="peek-item"><span class="time">08:00</span><span class="peek-title">早餐：住宿的免費自助早餐</span></span><span class="peek-item"><span class="time">09:00</span><span class="peek-title">整理行李、退房</span></span><span class="peek-item"><span class="time">10:00</span><span class="peek-title">飯店接駁車：成田住宿 → 第 2 航廈</span></span><span class="peek-item"><span class="time">10:15</span><span class="peek-title">託運前先辦退稅的海關確認（第 2 航廈 3F）</span></span><span class="peek-item"><span class="time">11:00</span><span class="peek-title">機場報到，託運行李與推車（航班已隱藏）</span></span><span class="peek-item"><span class="time">13:00</span><span class="peek-title">回程航班（航空公司、班次與時刻已隱藏）</span></span></span>
+<span class="day-toggle"><span class="when-closed">展開這天的詳細行程</span><span class="when-open">收合這天</span></span>
+</summary>
 <div class="weather"><strong>歷年平均</strong>　最高 19.4°C／最低 9°C・降雨 3.5 mm<br><span class="muted">成田平年值：最高 19.4℃、最低 9.0℃。早上搭接駁車時要穿外套。</span><details class="weather-source"><summary>來源</summary><ul><li><a href="https://www.data.jma.go.jp/stats/etrn/view/nml_amd_d.php?prec_no=45&amp;block_no=0378&amp;year=&amp;month=4&amp;day=&amp;view=" rel="noreferrer">www.data.jma.go.jp/stats/etrn/view/nml_amd_d.php</a>　讀取於 2026-12-21 10:18</li></ul></details></div>
 
 <ol class="route">
@@ -2847,6 +3652,7 @@ li.connector .guide .sign { background: #16365c; border: 2px solid #fff; border-
 </div>
 </li>
 </ol>
+</details>
 </section>
 
 <section id="route-map">
@@ -2939,621 +3745,6 @@ li.connector .guide .sign { background: #16365c; border: 2px solid #fff; border-
 <p>改札＝票口；のりば＝乘車處；ホーム＝月台；方面、行＝往；各駅停車（各停）＝每站都停；快速＝只停大站；のりかえ＝換車；出口＝出口。</p>
 
 </div>
-</section>
-<section id="todos">
-<h2>行前待辦</h2>
-
-<article class="card">
-<h3>買 4/20 哈利波特影城日期時段票（10:30 入場，2 大 1 小）</h3>
-
-<p class="todo-date">截止：2027-01-04</p>
-<p>開賣日官方沒有公布，以下是推論：官網目前賣到 2027-03-31，也就是賣到約 3 個月後；照這個節奏，4 月的票可能在 2027 年 1～2 月開賣。這只是從目前的販售範圍推的。官方說會在官方社群公告，從 2027 年 1 月起每週看一次官網，同時確認 4/20（二）有沒有營業。
-- 只認官網、日本 7-Eleven 與官網列出的正規代理店買的票
-- 不是記名票，但官方可能要求出示身分證件或付款的那張卡，所以要準備：付款的那張信用卡（由購票的大人帶著）、那位大人的護照、確認信或電子票，以及每位入場者的年齡區分
-- 票種：大人票 2 張、小人票 1 張（4～11 歲）
-- 時段選 10:30，備選 10:00 或 11:00
-- 不能退票、不能轉讓；改期要在原時段之前辦，每次 1,500 日圓</p>
-<p class="actions"><a class="btn" href="https://www.wbstudiotour.jp/tickets/" target="_blank" rel="noreferrer">東京哈利波特影城官方購票</a><a class="btn" href="https://www.wbstudiotour.jp/plan-your-visit/opening-times/" target="_blank" rel="noreferrer">營業時間與販售期間</a></p>
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>開賣日是推論：依據是官網目前只賣到 2027-03-31（約 3 個月後）；4/20 有沒有營業也還沒公布。</p>
-<p class="label">依據的假設</p><ul><li>東京哈利波特影城 2027-04-20（二）有營業。官網目前只賣到 2027-03-31，已公布的休館日有週二與週三，4 月的票何時開賣也還沒公布，影城商店跟著影城的營業時間。沒營業或買不到票時，改去 ASOBono!。</li></ul>
-<p class="label">資料來源</p><ul><li><a href="https://www.wbstudiotour.jp/plan-your-visit/opening-times/" rel="noreferrer">www.wbstudiotour.jp/plan-your-visit/opening-time…</a>　讀取於 2026-12-21 10:50</li><li><a href="https://www.wbstudiotour.jp/faq/" rel="noreferrer">www.wbstudiotour.jp/faq/</a>　讀取於 2026-12-21 10:50</li><li><a href="https://www.wbstudiotour.jp/tickets/" rel="noreferrer">www.wbstudiotour.jp/tickets/</a>　讀取於 2026-12-21 10:50</li><li><a href="https://www.wbstudiotour.jp/en/?p=5366" rel="noreferrer">www.wbstudiotour.jp/en/</a>　讀取於 2026-12-21 10:50</li></ul>
-</div>
-</details>
-</article><article class="card">
-<h3>買 4/21 東京迪士尼樂園 1DAY 護照（2 大 1 小）</h3>
-<p class="todo-date">開賣：2027-02-21 14:00（東京時間）</p>
-<p class="todo-date">截止：2027-02-21</p>
-<p>每天 14:00 開賣兩個月後同一天的票，4/21 的票在 2027-02-21 14:00（日本時間，台灣 13:00）開賣。樂園現場不賣票，賣完就不能入園，所以開賣當下就要買。
-- 不用填每位同行者的護照資料；票綁在購票者的 MyDisney 帳號，再用 App 建立群組分享給同行者
-- 要準備：購票者的 MyDisney 帳號（開賣前先註冊）、付款工具（信用卡、PayPay 或 Alipay），以及每位入園者的年齡區分
-- 票種：大人票 2 張（18 歲以上）、小人票 1 張（4～11 歲，4 歲要買）
-- 最低價大人 8,900 日圓起、小人 5,300 日圓起，4/21 的實際價格看開賣時的日曆
-- 自己的因素不能取消或退款</p>
-<p class="actions"><a class="btn" href="https://www.tokyodisneyresort.jp/ticket/" target="_blank" rel="noreferrer">東京迪士尼度假區官方購票</a><a class="btn" href="https://www.tokyodisneyresort.jp/ticket/purchase.html" target="_blank" rel="noreferrer">官方購買方式說明</a></p>
-<details class="prov">
-<summary><span class="status status-verified">✓ 已查證</span><span class="prov-hint">來源</span></summary>
-<div class="prov-body">
-
-
-<p class="label">資料來源</p><ul><li><a href="https://faq.tokyodisneyresort.jp/answer/6a855865225a340f60ae87d1/" rel="noreferrer">faq.tokyodisneyresort.jp/answer/6a855865225a340f…</a>　讀取於 2026-12-21 10:50</li><li><a href="https://faq.tokyodisneyresort.jp/answer/67eaa66438a1ebab2162dd4e/" rel="noreferrer">faq.tokyodisneyresort.jp/answer/67eaa66438a1ebab…</a>　讀取於 2026-12-21 10:50</li><li><a href="https://plan.tokyodisneyresort.jp/guide-ticket-list.html?lang=ja" rel="noreferrer">plan.tokyodisneyresort.jp/guide-ticket-list.html</a>　讀取於 2026-12-21 10:50</li><li><a href="https://www.tokyodisneyresort.jp/ticket/purchase.html" rel="noreferrer">www.tokyodisneyresort.jp/ticket/purchase.html</a>　讀取於 2026-12-21 10:50</li></ul>
-</div>
-</details>
-</article><article class="card">
-<h3>3 月中以後重查電車時刻、迪士尼當天時刻與 4/22 的巴士</h3>
-
-<p class="todo-date">截止：2027-03-20</p>
-<p>- JR 2027-03-13 改時刻：所有 JR 與私鐵的班次在 3 月中以後用 Yahoo 重查一次
-- 2027-03-08 左右：查迪士尼 4/21 的開園時間與夜間遊行時刻，重算當天的時間
-- 3/17 以後：核對 4/17 利木津巴士 20:00 那班，決定要不要上網預約
-- 4 月上旬：核對 4/22 東京站 10:20 的高速巴士，以及 outlet 往車站 13:23、14:20 的巴士</p>
-<p class="actions"><a class="btn" href="https://transit.yahoo.co.jp/" target="_blank" rel="noreferrer">Yahoo 路線查詢</a><a class="btn" href="https://www.tokyodisneyresort.jp/tdl/daily/calendar/20270421" target="_blank" rel="noreferrer">東京迪士尼樂園 4/21 當日資訊</a></p>
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>待確認：改點後的班次，以及迪士尼當天的時刻。</p>
-<p class="label">依據的假設</p><ul><li>JR 在 2027-03-13 改時刻，Yahoo 路線查詢目前用的是 2026 年 12 月的資料。各段電車的班次先照現在的時刻排，3 月中以後要全部重查一次。</li><li>東京迪士尼樂園 4/21 先用 9:00 開園、夜間遊行 19:30～20:15 來排。官方約在 2027-03-08 公布當天時刻與園內商店、餐廳的營業時間，公布後要重算。</li></ul>
-<p class="label">資料來源</p><ul><li><a href="https://www.jreast.co.jp/press/2026/20261211_ho02.pdf" rel="noreferrer">www.jreast.co.jp/press/2026/20261211_ho02.pdf</a>　讀取於 2026-12-17 08:12</li><li><a href="https://www.premiumoutlets.co.jp/shisui/access/bus_schedule_root1.html" rel="noreferrer">www.premiumoutlets.co.jp/shisui/access/bus_sched…</a>　讀取於 2026-12-21 10:40</li></ul>
-</div>
-</details>
-</article><article class="card">
-<h3>預約 4/21 晚餐イーストサイド・カフェ（Priority Seating）</h3>
-
-<p class="todo-date">截止：2027-03-21</p>
-<p>攻略文章（castel）寫：一個月前的 10:00 起可以網路預約，到前一天 20:59 截止，要有官網帳號。所以 4/21 那天的預約約在 2027-03-21 10:00（日本時間）開放，以官方為準。預約 17:00。</p>
-<p class="actions"><a class="btn" href="https://www.tokyodisneyresort.jp/tdl/restaurant/menu/300/" target="_blank" rel="noreferrer">イーストサイド・カフェ 官方頁</a></p>
-<details class="prov">
-<summary><span class="status status-inferred">≈ 推論</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>開放時間是依攻略文章寫的「一個月前」推算。</p>
-
-<p class="label">資料來源</p><ul><li><a href="https://castel.jp/p/106" rel="noreferrer">castel.jp/p/106</a>　讀取於 2026-12-21 10:30</li></ul>
-</div>
-</details>
-</article><article class="card">
-<h3>訂 4/19 LIMON 富士山河口湖一日團（含自助午餐，2 大 1 小）</h3>
-
-<p class="todo-date">截止：2027-04-13</p>
-<p>現在已經可以訂。Travelko 的日曆有 2027-04-19 的價格（大人 9,800、小孩 8,800 日圓），空位要按「空席確認」查。報名截止是 2027-04-16 11:00（日本時間）。在 VELTRA 訂的話，2027-04-13（二）18:00 以後取消要收全額，這也是決定要不要改走天氣備案的最後期限。
-- 要不要填每位參加者的實名：官方未說明（試過 VELTRA 與 Travelko 的商品頁，VELTRA 常見問題頁回 403）
-- 要準備：每位參加者的年齡區分（大人 13 歲以上、小孩 3～12 歲），以及訂購畫面如果要填姓名，要用和護照一致的羅馬拼音
-- 15 歲以下要由家長報名並同行；小孩和父母同行時是否也要交「18 歲未滿家長同意書」，訂之前問清楚
-- 訂之前打 06-4805-7100 一起問：摺疊推車能不能放巴士行李廂與計程車、當天早上的緊急聯絡電話</p>
-<p class="actions"><a class="btn" href="https://www.veltra.com/jp/japan/tokyo/a/180706" target="_blank" rel="noreferrer">VELTRA 商品頁（LIMON 委託販售）</a><a class="btn" href="https://www.tour.ne.jp/j_bustour/48549505/" target="_blank" rel="noreferrer">Travelko 商品頁（課程代碼 HG-N005-107218）</a></p>
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>待確認：要不要填實名、要不要交家長同意書，以及推車能不能上車。</p>
-<p class="label">依據的假設</p><ul><li>LIMON 團在 VELTRA 或 Travelko 訂（LIMON 沒有自己的訂購網頁，這兩個是委託販售的平台）。要不要填每位參加者的實名，官方沒說明；假設小孩跟父母同行時不用交「18 歲未滿家長同意書」，訂之前打 06-4805-7100 確認。</li><li>假設 LIMON 團可以把摺疊推車放進巴士行李廂與計程車，訂之前要向 LIMON（06-4805-7100）確認。如果不行，改選明寫推車可以上車的 Japan Holiday Travel 團，並跳過新倉山的石階那一站。</li></ul>
-<p class="label">資料來源</p><ul><li><a href="https://www.veltra.com/jp/japan/tokyo/a/180706" rel="noreferrer">www.veltra.com/jp/japan/tokyo/a/180706</a>　讀取於 2026-12-21 10:50</li><li><a href="https://www.tour.ne.jp/j_bustour/48549505/" rel="noreferrer">www.tour.ne.jp/j_bustour/48549505/</a>　讀取於 2026-12-21 10:50</li><li><a href="https://www.tour.ne.jp/company/1767/" rel="noreferrer">www.tour.ne.jp/company/1767/</a>　讀取於 2026-12-21 10:50</li></ul>
-</div>
-</details>
-</article><article class="card">
-<h3>確認川豊本店仍在營業，並問入口有沒有階梯</h3>
-
-<p class="todo-date">截止：2027-04-15</p>
-<p>官網這次連線逾時，標為「仍在營業未確認」。出發前看一次官網，或打 0476-22-2711 確認有營業，並問入口有沒有階梯、推車能不能進店（Tabelog 寫可以，Hot Pepper 寫沒有無障礙設施）。</p>
-<p class="actions"><a class="btn" href="https://www.unagi-kawatoyo.com/" target="_blank" rel="noreferrer">川豊本店官網</a></p>
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>仍在營業未確認。</p>
-<p class="label">依據的假設</p><ul><li>川豊本店仍在營業：官網連線逾時，也找不到官方社群，所以標「仍在營業未確認」；Tabelog 上看得到 2026-11 的評論。出發前再看一次官網或打電話確認。</li><li>多數排定的餐廳與商店能不能把推車推進店內查不到。替代做法：出發前打電話問；店內太擠時，由一位大人在店外顧推車，或把推車摺起來。</li></ul>
-<p class="label">資料來源</p><ul><li><a href="https://tabelog.com/en/chiba/A1204/A120401/12000709/" rel="noreferrer">tabelog.com/en/chiba/A1204/A120401/12000709/</a>　讀取於 2026-12-21 10:30</li><li><a href="https://www.hotpepper.jp/strJ000102843/" rel="noreferrer">www.hotpepper.jp/strJ000102843/</a>　讀取於 2026-12-21 10:30</li></ul>
-</div>
-</details>
-</article>
-<details class="suggestions">
-<summary>補充建議（36 條）</summary>
-<p class="muted">這些是審核員額外提出的建議，出發前可以逐條確認。</p>
-<article class="card">
-<h3>葛西臨海水族園那段寫「新水族園是新蓋在隔壁，不是關掉現在的館」，但研究結果引用的官網與都廳新聞稿都沒這樣寫（我重讀過，官網用的詞是 2028 年「リニューアルオープン」）。建議改寫成「現館閉館時間未公布」，並在 2027 年 3 月看一次官網的リニューアル特設頁，確認 4/19 還開著。</h3>
-
-
-<p>審核員對「景點與時段」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>4/20 寄宅急便的時段順序要調整：大行李在住處，所以應該先回住處拿行李再去便利商店寄，或請大和運輸到住處收件，不要排成吃完晚餐直接去寄。</h3>
-
-
-<p>審核員對「景點與時段」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>4/22 想參加 15:00 的護摩，要在 14:45 前到御護摩受付所。現在的排法是 15:00 才走到寺院，想參加的話要把 outlet 提早 15～20 分鐘離開。</h3>
-
-
-<p>審核員對「景點與時段」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>從 2027 年 1 月起每週看一次哈利波特影城官網，確認 4/20 有沒有營業。萬一休館，擁有者要決定和其他天對調，例如改到 4/18（日）。</h3>
-
-
-<p>審核員對「景點與時段」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>4/18 的雨天備案ちきゅうのにわ、4/20 的 ASOBono 與 4/22 的 Skids Garden，票價都是上次讀到的或頁面沒列，出發前用官方價格表再確認一次。</h3>
-
-
-<p>審核員對「景點與時段」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>晴空塔官方 FAQ 寫「土日祝日は午前9時台がおすすめ」，可以把這句補進 4/18 的人潮說明，當作避開下午人潮的佐證。</h3>
-
-
-<p>審核員對「景點與時段」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>outlet 到 JR 酒々井站的路線巴士，官網寫約 15 分（審核員重讀確認），研究結果寫 10 分（14:20→14:30、13:23→13:33）。改成約 15 分，仍接得上 14:56 與 13:56 的 JR。</h3>
-
-
-<p>審核員對「交通」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>補註 JR 成田線（佐倉到成田、成田到空港第２ビル）沒有路線代號與站編號，也沒有官方的路線顏色，給讀者看時才不會以為漏寫。</h3>
-
-
-<p>審核員對「交通」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>4/22 雨天備案：14:30 從永旺坐巴士到京成成田約 14:45，再推車走表參道 20～25 分，會在 15:00 之後到寺，最後一場護摩趕不上。建議改成 14:15 離開永旺，或直接坐計程車到寺。</h3>
-
-
-<p>審核員對「交通」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>4/19 早上的計程車：單項寫 2,600～3,500 日圓加 App 費約 500 日圓，交通費總計卻寫 3,000～5,000 日圓，兩處的範圍要統一。</h3>
-
-
-<p>審核員對「交通」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>交通費總計可以加上 4/22 小孩佔位時的巴士票（高速巴士 650、路線巴士 160 日圓）。</h3>
-
-
-<p>審核員對「交通」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>補寫 4/23 早上在飯店哪裡上接駁車（例如飯店門口），並提早 10 分鐘到。</h3>
-
-
-<p>審核員對「交通」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>出發前用 Yamato 官方運費表再核對一次 160 與 180 尺寸的運費，打電話給飯店時一併確認寄件單的寫法。</h3>
-
-
-<p>審核員對「交通」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>統整時要把 4/22 景點時段的晚餐改成 16:00～16:50 在川豊吃，並把表參道逛街與到飯店的時間（約 18:30）同步過去，免得兩個項目寫的時段不一致。</h3>
-
-
-<p>審核員對「餐廳」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>4/17 的 Cestee 頁寫 4F 那家 24 小時營業，沒寫日期，和官方及 NearMe 不一致；不影響約 19:30 的購買時段，行前在現場看營業時間就好。</h3>
-
-
-<p>審核員對「餐廳」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>出發前打電話給各店，確認推車能不能推進店，特別是川豊（0476-22-2711）入口有沒有階梯。</h3>
-
-
-<p>審核員對「餐廳」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>2027-03-21 10:00（日本時間）開放イーストサイド・カフェ的 Priority Seating 預約，記得訂位。</h3>
-
-
-<p>審核員對「餐廳」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>迪士尼清單第 8 項（シュガー・ラッシュ相關商品）沒有價格，實際能用的是另外 7 項。等官方公布新商店的商品後再補；其他 7 項的價格來自 castel 的攻略文章，出發前用官方 App 核對。</h3>
-
-
-<p>審核員對「購物」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>2F 甜點區寫「推估可以推著買」，最好也補上和其他店一樣的退路：太擠時一位大人在店外顧推車。</h3>
-
-
-<p>審核員對「購物」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>DiverCity 寫「出入口與樓層之間都搭電梯，走無階梯路線」，但沒附無障礙來源。可以補商場官方或東京都無障礙資訊（daredemo-tokyo）的頁面。</h3>
-
-
-<p>審核員對「購物」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>DiverCity 的トイザらス是給大人的玩具店（キダルト）。研究結果已經提醒不要期待幼兒玩具，行前可以再跟擁有者說一次，免得到了才失望。</h3>
-
-
-<p>審核員對「購物」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>無印良品 錦糸町パルコ（有空再去）的營業時間是 12/17 讀到的，出發前再看一次官網。推車那一欄也補上和其他店一樣的退路。</h3>
-
-
-<p>審核員對「購物」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>酒々井 outlet 2 月休館日的來源不一致（流通新聞寫 2027-02-25，LIVE JAPAN 寫每年 2 月第 3 個週四），不影響 4/22，但彙整時可以註明。</h3>
-
-
-<p>審核員對「購物」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>把 4/23 退稅確認多留 30 分鐘的事告訴交通項目，讓到機場的時間一起算進去。</h3>
-
-
-<p>審核員對「購物」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>河口湖站的電話雖然查不到，可以補富士山麓電氣鐵道官網的「お問い合わせ」頁（https://www.fujikyu-railway.jp/qanda/#inquiry），把鐵道公司的聯絡電話當備用。</h3>
-
-
-<p>審核員對「實用資訊」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>ハイランドリゾート的 0555-22-1000 官網寫是訂房受理電話（9:00～20:00）。團體午餐時走散，主要還是打給 LIMON，現在的寫法已經是這樣，維持即可。</h3>
-
-
-<p>審核員對「實用資訊」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>忍野八海、遊覽船、世界遺產中心這 3 筆還沿用 12/17 讀到的資料，出發前可以再重讀一次官方頁確認。</h3>
-
-
-<p>審核員對「實用資訊」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>Travelko（tour.ne.jp）是旅遊比價網站。在 Travelko 訂的話，要確認實際下單的販售業者，以及它的取消規定。這個方案用 PEX 票價，取消規定和一般不同。</h3>
-
-
-<p>審核員對「票券預購」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>迪士尼 4/21 的票 2027-02-21 開賣，開賣前先註冊好 MyDisney 帳號，並記下台灣時間 13:00 的開賣提醒。</h3>
-
-
-<p>審核員對「票券預購」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>晴空塔如果要先在網路買，要注意入場日前 30 天內取消就收手續費，以購買頁的規定為準。</h3>
-
-
-<p>審核員對「票券預購」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>迪士尼官網主站這次連線逾時，2027-02 開賣前再看一次官網購票頁，確認 4/21 的票價與購票流程。</h3>
-
-
-<p>審核員對「票券預購」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>成田 AMeDAS 的統計期間是 2003～2020 年，東京與河口湖是 1991～2020 年；寫進行程時可以註明年份不同，數字只能約略比較</h3>
-
-
-<p>審核員對「天氣與氣候」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>富士市《富士山見えた割合カレンダー》上 4/19 的 28.9% 沒有寫算法，行程上最好以 4 月 8 時的 35 年統計 36.3% 為主，28.9% 只當參考</h3>
-
-
-<p>審核員對「天氣與氣候」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>推車穿著跟大人一樣多屬推論（iko-yo 讀取被擋，HTTP 403），行前可以找其他育兒來源佐證，或依當天孩子的狀況增減</h3>
-
-
-<p>審核員對「天氣與氣候」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>行前待辦：出發前一週起看氣象廳與 tenki.jp 的 2 週預報；4/19 前一天再看河口湖的即時影像與雲量預報</h3>
-
-
-<p>審核員對「天氣與氣候」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article><article class="card">
-<h3>東京 7 天遇到 1～2 個雨天是依比例推算的，行程頁上要寫清楚這不是預報</h3>
-
-
-<p>審核員對「天氣與氣候」的補充建議，出發前確認</p>
-
-<details class="prov">
-<summary><span class="status status-unconfirmed">⚠ 待確認</span><span class="prov-hint">說明與來源</span></summary>
-<div class="prov-body">
-<p>審核員的補充建議，尚未查證</p>
-
-
-</div>
-</details>
-</article>
-</details>
 </section>
 <section id="budget">
 <h2>預算</h2>
@@ -3888,5 +4079,115 @@ li.connector .guide .sign { background: #16365c; border: 2px solid #fff; border-
 <p>所有金額皆為估計，實際以現場與店家為準。</p>
 <p class="muted">資料產生於 2026-12-21 10:14</p>
 </footer>
+<script>{
+const nav = document.querySelector(".jump");
+const trip = nav ? nav.dataset : {};
+const key = "legwork-todos:" + (trip.tripStart || "");
+let done = [];
+try { done = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) { done = []; }
+const boxes = Array.from(document.querySelectorAll(".todo-check"));
+const mainBoxes = boxes.filter((box) => !box.closest(".suggestions"));
+const progress = document.querySelector("[data-todo-progress]");
+const left = document.querySelector("[data-todo-left]");
+const update = () => {
+	const remaining = mainBoxes.filter((box) => !box.checked).length;
+	if (progress) progress.textContent = "已完成 " + (mainBoxes.length - remaining) + "／" + mainBoxes.length;
+	if (left) { left.textContent = String(remaining); left.hidden = remaining === 0; }
+};
+for (const box of boxes) {
+	box.checked = done.includes(box.dataset.todoId);
+	box.addEventListener("change", () => {
+		done = boxes.filter((b) => b.checked).map((b) => b.dataset.todoId);
+		try { localStorage.setItem(key, JSON.stringify(done)); } catch (e) {}
+		update();
+	});
+}
+update();
+
+let today = "";
+try {
+	today = new Intl.DateTimeFormat("en-CA", { timeZone: trip.tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+} catch (e) {
+	today = new Date().toISOString().slice(0, 10);
+}
+const daysBetween = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / 86400000);
+
+const todoHead = document.querySelector(".todo-head");
+const toStart = trip.tripStart ? daysBetween(today, trip.tripStart) : 0;
+if (todoHead && toStart > 0) {
+	const countdown = document.createElement("p");
+	countdown.className = "countdown";
+	countdown.textContent = "距離出發還有 " + toStart + " 天";
+	todoHead.after(countdown);
+}
+
+for (const item of document.querySelectorAll("[data-todo-date]")) {
+	const days = daysBetween(today, item.dataset.todoDate);
+	const tag = document.createElement("span");
+	tag.className = "todo-left";
+	tag.textContent = days < 0 ? "日期已過" : days === 0 ? "就是今天" : "還有 " + days + " 天";
+	if (days < 0) item.classList.add("is-past");
+	else if (days <= 14) item.classList.add("is-soon");
+	const dates = item.querySelector(".todo-dates");
+	if (dates) dates.append(tag);
+}
+
+const reveal = (target) => {
+	for (let node = target; node; node = node.parentElement) {
+		if (node.tagName === "DETAILS") node.open = true;
+	}
+	const fold = target.querySelector(":scope > details.day-fold");
+	if (fold) fold.open = true;
+};
+const targetOf = (hash) => {
+	try { return hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null; } catch (e) { return null; }
+};
+document.addEventListener("click", (event) => {
+	const link = event.target.closest && event.target.closest('a[href^="#"]');
+	const target = link && targetOf(link.hash);
+	if (target) reveal(target);
+});
+addEventListener("hashchange", () => {
+	const target = targetOf(location.hash);
+	if (target) reveal(target);
+});
+for (const head of document.querySelectorAll(".day-head")) {
+	const fold = head.nextElementSibling;
+	if (fold && fold.tagName === "DETAILS") head.addEventListener("click", () => { fold.open = !fold.open; });
+}
+
+const folds = Array.from(document.querySelectorAll("details.day-fold"));
+const toggleAll = document.querySelector("[data-expand-all]");
+const syncToggle = () => {
+	if (toggleAll) toggleAll.textContent = folds.every((fold) => fold.open) ? "全部收合" : "全部展開";
+};
+if (toggleAll && folds.length > 0) {
+	toggleAll.hidden = false;
+	toggleAll.addEventListener("click", () => {
+		const open = folds.some((fold) => !fold.open);
+		for (const fold of folds) fold.open = open;
+		syncToggle();
+	});
+	for (const fold of folds) fold.addEventListener("toggle", syncToggle);
+}
+
+const todayDay = document.getElementById("day-" + today);
+if (todayDay) {
+	todayDay.classList.add("is-today");
+	const chip = document.querySelector('.day-chip[href="#day-' + today + '"]');
+	if (chip) { chip.classList.add("is-today"); chip.setAttribute("aria-current", "date"); }
+}
+// 今天只在這個分頁第一次打開時自動跳，從地圖切回來重新載入時留在原本讀到的地方
+const jumpedKey = "legwork-jumped:" + today;
+let jumped = false;
+try { jumped = sessionStorage.getItem(jumpedKey) === "1"; sessionStorage.setItem(jumpedKey, "1"); } catch (e) {}
+if (todayDay) reveal(todayDay);
+const initial = targetOf(location.hash) || (jumped ? null : todayDay);
+if (initial) {
+	reveal(initial);
+	initial.scrollIntoView();
+}
+syncToggle();
+}</script>
 </body>
 </html>
